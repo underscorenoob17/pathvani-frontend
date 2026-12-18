@@ -11,14 +11,14 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { LearnerShell } from "@/components/learner-shell";
 import { apiRequest } from "@/lib/api";
 import { MOCK_QUEST_MISSIONS } from "@/lib/mock-quest";
 
 type MissionStage = "brief" | "discover" | "challenge" | "feedback" | "next";
 
-export default function QuestMissionRunnerPage() {
+function QuestMissionRunnerContent() {
   const params = useParams<{ missionId: string }>();
   const router = useRouter();
   const mission =
@@ -330,5 +330,19 @@ export default function QuestMissionRunnerPage() {
         ) : null}
       </div>
     </LearnerShell>
+  );
+}
+
+export default function QuestMissionRunnerPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="min-h-screen bg-surface p-8 font-mono text-xs text-on-surface-variant">
+          Loading mission...
+        </div>
+      }
+    >
+      <QuestMissionRunnerContent />
+    </Suspense>
   );
 }

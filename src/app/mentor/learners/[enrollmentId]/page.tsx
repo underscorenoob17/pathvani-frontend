@@ -4,11 +4,12 @@ import { useQuery } from "@tanstack/react-query";
 import { ArrowLeft, BookOpen, ShieldCheck } from "lucide-react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
+import { Suspense } from "react";
 import { MentorShell } from "@/components/mentor-shell";
 import { apiRequest } from "@/lib/api";
 import type { CareerTrackSummary } from "@/types/api";
 
-export default function MentorLearnerSummaryPage() {
+function MentorLearnerSummaryContent() {
   const params = useParams<{ enrollmentId: string }>();
 
   const tracksQuery = useQuery({
@@ -102,5 +103,19 @@ export default function MentorLearnerSummaryPage() {
         </div>
       </div>
     </MentorShell>
+  );
+}
+
+export default function MentorLearnerSummaryPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="min-h-screen bg-surface p-8 font-mono text-xs text-on-surface-variant">
+          Loading learner summary...
+        </div>
+      }
+    >
+      <MentorLearnerSummaryContent />
+    </Suspense>
   );
 }

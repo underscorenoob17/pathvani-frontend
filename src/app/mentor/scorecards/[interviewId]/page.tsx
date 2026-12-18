@@ -2,7 +2,7 @@
 
 import { AlertTriangle, CheckCircle2, ClipboardCheck } from "lucide-react";
 import { useParams } from "next/navigation";
-import { useState } from "react";
+import { Suspense, useState } from "react";
 import { MentorShell } from "@/components/mentor-shell";
 
 const CRITERIA = [
@@ -11,7 +11,7 @@ const CRITERIA = [
   { key: "communication", name: "Technical Explanation", weight: 0.25 },
 ];
 
-export default function MentorScorecardPage() {
+function MentorScorecardContent() {
   const params = useParams<{ interviewId: string }>();
   const [levels, setLevels] = useState<Record<string, 1 | 2 | 3 | 4>>({
     architecture: 3,
@@ -202,5 +202,19 @@ export default function MentorScorecardPage() {
         ) : null}
       </div>
     </MentorShell>
+  );
+}
+
+export default function MentorScorecardPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="min-h-screen bg-surface p-8 font-mono text-xs text-on-surface-variant">
+          Loading scorecard...
+        </div>
+      }
+    >
+      <MentorScorecardContent />
+    </Suspense>
   );
 }
